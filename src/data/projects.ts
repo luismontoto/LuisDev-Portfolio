@@ -33,7 +33,7 @@ export const projects: Project[] = [
 			'Attack/defence step split mirroring game rules (hit, wound, save, optional FNP)',
 			'Controlled components: StepRow and StepList store no state, result is derived from attacks and steps',
 		],
-		status: 'In Progress',
+		status: 'Live',
 		link: 'https://oddsmith-seven.vercel.app/',
 		year: 2026,
 	},
