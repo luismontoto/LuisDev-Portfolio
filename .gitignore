@@ -25,3 +25,5 @@ pnpm-debug.log*
 
 # local AI agent instructions
 AGENTS.md
+.vercel
+.env*
