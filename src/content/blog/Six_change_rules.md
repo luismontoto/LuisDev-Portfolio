@@ -1,3 +1,9 @@
+---
+title: "OddSmith #4: when a six changes the rules — sustained and lethal hits"
+description: "Implementing Sustained Hits and Lethal Hits in OddSmith: how one rule challenged the domain design and forced a rethink of the Step model."
+pubDate: 2026-12-03
+---
+
 # OddSmith #4: when a six changes the rules — sustained and lethal hits
 
 In the previous post, I moved OddSmith from the domain into the UI, building the interface with React and keeping the calculation logic separate from the presentation.
