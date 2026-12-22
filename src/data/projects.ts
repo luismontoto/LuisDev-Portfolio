@@ -12,6 +12,16 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		id: 'almuerzos-app',
+		title: 'Almuerzos',
+		description:
+			'Web app for rating lunches among friends. Built with React, Vite, and TypeScript, backed by Supabase for authentication and data storage. Users can log meals, rate them, and share their dining experiences with friends.',
+		tags: ['React', 'Vite', 'TypeScript', 'Supabase'],
+		status: 'In Progress',
+		repo: 'https://github.com/luismontoto/almuerzos-app',
+		year: 2026,
+	},
+	{
 		id: 'oddsmith',
 		title: 'OddSmith',
 		description:
