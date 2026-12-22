@@ -35,6 +35,7 @@ export const projects: Project[] = [
 		],
 		status: 'Live',
 		link: 'https://oddsmith-seven.vercel.app/',
+		repo: 'https://github.com/luismontoto/OddSmith',
 		year: 2026,
 	},
 	{
@@ -45,6 +46,7 @@ export const projects: Project[] = [
 		tags: ['React', 'Vite', 'TypeScript', 'CSS Modules', 'Client Project'],
 		status: 'Live',
 		link: 'https://web-ester-tau.vercel.app/',
+		repo: 'https://github.com/luismontoto/WebEster',
 		year: 2026,
 	},
 	{
