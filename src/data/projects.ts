@@ -81,7 +81,7 @@ export const projects: Project[] = [
 			'Designed and deployed a personal portfolio site to showcase projects, skills, and background, optimized for performance.',
 		tags: ['Astro', 'Tailwind CSS', 'TypeScript', 'Portfolio'],
 		status: 'Live',
-		link: '/',
+		repo: 'https://github.com/luismontoto/LuisDev-Portfolio',
 		year: 2026,
 	},
 ];

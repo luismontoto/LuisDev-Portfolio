@@ -4,7 +4,10 @@ import Navbar from '../components/Navbar.astro';
 import { cv } from '../data/cv';
 ---
 
-<Layout title="CV | Luis" description="Curriculum vitae of Luis">
+<Layout
+	title="CV | Luis Montoto — Full-Stack Developer"
+	description={`CV of ${cv.name}, ${cv.title} based in ${cv.location}. Experience, education, skills and languages.`}
+>
 	<Navbar />
 
 	<section class="pt-32 pb-24 px-6 min-h-screen">

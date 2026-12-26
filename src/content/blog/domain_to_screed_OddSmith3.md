@@ -2,9 +2,8 @@
 title: "OddSmith #3: from domain to screen, doing TDD until I paused it"
 description: "Building the OddSmith UI with React and Vite: Red/Green on components, results derived from state, and an honest account of what went wrong."
 pubDate: 2026-11-17
+tags: [typescript, react, tdd, vitest, oddsmith]
 ---
-
-# OddSmith #3: from domain to screen, doing TDD until I paused it
 
 In the previous post I closed the domain: `resolveSequence` to chain steps and `resolveAttack` to join what happens before and after the damage. This time it's the interface's turn.
 

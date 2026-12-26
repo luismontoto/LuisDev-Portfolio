@@ -13,14 +13,12 @@ const posts = allPosts
 	.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
 
 const allTags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
-const selectedTag = Astro.url.searchParams.get('tag');
-
-const filteredPosts = selectedTag
-	? posts.filter((post) => post.data.tags.includes(selectedTag))
-	: posts;
 ---
 
-<Layout title="Blog | Luis" description="Ideas, progress, and thoughts from Luis">
+<Layout
+	title="Blog | Luis Montoto"
+	description="Dev blog by Luis Montoto: full-stack development, TDD, React, Node.js and project devlogs."
+>
 	<Navbar />
 
 	<section class="pt-32 pb-24 px-6 min-h-screen">
@@ -33,69 +31,106 @@ const filteredPosts = selectedTag
 
 			{allTags.length > 0 && (
 				<div class="flex flex-wrap gap-2 mb-10">
-					<a
-						href="/blog"
-						class={`px-3 py-1 text-xs font-mono rounded-full transition-colors ${
-							!selectedTag
-								? 'bg-[var(--color-accent)] text-white'
-								: 'text-gray-500 bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 hover:text-gray-300'
-						}`}
-					>
+					<a href="/blog" class="tag-pill" data-tag-pill="">
 						All
 					</a>
 					{allTags.map((tag) => (
-						<a
-							href={`/blog?tag=${tag}`}
-							class={`px-3 py-1 text-xs font-mono rounded-full transition-colors ${
-								selectedTag === tag
-									? 'bg-[var(--color-accent)] text-white'
-									: 'text-gray-500 bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 hover:text-gray-300'
-							}`}
-						>
+						<a href={`/blog?tag=${tag}`} class="tag-pill" data-tag-pill={tag}>
 							{tag}
 						</a>
 					))}
 				</div>
 			)}
 
-			{filteredPosts.length === 0 ? (
-				<p class="text-gray-500">No posts found{selectedTag && ` for "${selectedTag}"`}.</p>
-			) : (
-				<div class="space-y-8">
-					{filteredPosts.map((post) => (
-						<article class="group">
-							<a href={`/blog/${post.id}`} class="block">
-								<div class="flex items-center gap-3 text-xs font-mono text-gray-500 tracking-wider uppercase">
-									<time>
-										{new Date(post.data.pubDate).toLocaleDateString('en-US', {
-											year: 'numeric',
-											month: 'long',
-											day: 'numeric',
-										})}
-									</time>
-									<span class="text-gray-600">&middot;</span>
-									<span>{post.readingTime} min read</span>
+			<p id="no-posts" class="text-gray-500 post-hidden">No posts found for this tag.</p>
+
+			<div class="space-y-8">
+				{posts.map((post) => (
+					<article class="group" data-post-tags={post.data.tags.join(',')}>
+						<a href={`/blog/${post.id}`} class="block">
+							<div class="flex items-center gap-3 text-xs font-mono text-gray-500 tracking-wider uppercase">
+								<time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+									{new Date(post.data.pubDate).toLocaleDateString('en-US', {
+										year: 'numeric',
+										month: 'long',
+										day: 'numeric',
+									})}
+								</time>
+								<span class="text-gray-600">&middot;</span>
+								<span>{post.readingTime} min read</span>
+							</div>
+							<h2 class="text-xl font-semibold text-white mt-1 group-hover:text-[var(--color-accent-light)] transition-colors duration-200">
+								{post.data.title}
+							</h2>
+							<p class="text-gray-400 mt-2 leading-relaxed">
+								{post.data.description}
+							</p>
+							{post.data.tags.length > 0 && (
+								<div class="flex flex-wrap gap-2 mt-3">
+									{post.data.tags.map((tag) => (
+										<span class="px-2 py-0.5 text-xs font-mono text-gray-500 bg-[var(--color-surface)] border border-[var(--color-border)] rounded">
+											{tag}
+										</span>
+									))}
 								</div>
-								<h2 class="text-xl font-semibold text-white mt-1 group-hover:text-[var(--color-accent-light)] transition-colors duration-200">
-									{post.data.title}
-								</h2>
-								<p class="text-gray-400 mt-2 leading-relaxed">
-									{post.data.description}
-								</p>
-								{post.data.tags.length > 0 && (
-									<div class="flex flex-wrap gap-2 mt-3">
-										{post.data.tags.map((tag) => (
-											<span class="px-2 py-0.5 text-xs font-mono text-gray-500 bg-[var(--color-surface)] border border-[var(--color-border)] rounded">
-												{tag}
-											</span>
-										))}
-									</div>
-								)}
-							</a>
-						</article>
-					))}
-				</div>
-			)}
+							)}
+						</a>
+					</article>
+				))}
+			</div>
 		</div>
 	</section>
 </Layout>
+
+<script>
+	// Tag filtering runs client-side: query strings are not available at build
+	// time on a static site, so /blog?tag=x is handled here instead.
+	function filterBlogPosts() {
+		const tag = new URLSearchParams(window.location.search).get('tag');
+		let visible = 0;
+
+		document.querySelectorAll<HTMLElement>('[data-post-tags]').forEach((post) => {
+			const matches = !tag || (post.dataset.postTags ?? '').split(',').includes(tag);
+			post.classList.toggle('post-hidden', !matches);
+			if (matches) visible++;
+		});
+
+		document.querySelectorAll<HTMLElement>('[data-tag-pill]').forEach((pill) => {
+			pill.dataset.active = String((pill.dataset.tagPill || null) === tag);
+		});
+
+		document.getElementById('no-posts')?.classList.toggle('post-hidden', visible > 0);
+	}
+
+	filterBlogPosts();
+	// Re-apply on every client-side navigation (ClientRouter swaps the document).
+	document.addEventListener('astro:after-swap', filterBlogPosts);
+</script>
+
+<style>
+	.post-hidden {
+		display: none;
+	}
+
+	.tag-pill {
+		padding: 0.25rem 0.75rem;
+		font-size: 0.75rem;
+		font-family: var(--font-mono);
+		border-radius: 9999px;
+		color: #6b7280;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+	}
+
+	.tag-pill:hover {
+		border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+		color: #d1d5db;
+	}
+
+	.tag-pill[data-active='true'] {
+		background: var(--color-accent);
+		border-color: transparent;
+		color: #fff;
+	}
+</style>

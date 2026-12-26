@@ -17,7 +17,13 @@ const { Content } = await render(post);
 const readingTime = calculateReadingTime(post.body || '');
 ---
 
-<Layout title={`${post.data.title} | Blog`} description={post.data.description} type="article">
+<Layout
+	title={`${post.data.title} | Luis Montoto`}
+	description={post.data.description}
+	type="article"
+	pubDate={post.data.pubDate}
+	updatedDate={post.data.updatedDate}
+>
 	<Navbar />
 
 	<article class="pt-32 pb-24 px-6 min-h-screen">
@@ -31,7 +37,7 @@ const readingTime = calculateReadingTime(post.body || '');
 
 			<header class="mb-10">
 				<div class="flex items-center gap-3 text-xs font-mono text-gray-500 tracking-wider uppercase mb-3">
-					<time>
+					<time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
 						{new Date(post.data.pubDate).toLocaleDateString('en-US', {
 							year: 'numeric',
 							month: 'long',

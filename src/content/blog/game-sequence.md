@@ -5,7 +5,7 @@ pubDate: 2026-09-23
 tags: [typescript, tdd, testing, vitest, oddsmith]
 ---
 
-In [the previous entry](/blog/oddsmith-1-probability), I built
+In [the previous entry](/blog/odd-probability), I built
 `successProbability`, a small pure function that answers one question: what's
 the chance of beating a given threshold on a d6? This time I'm building on
 top of it to solve the actual problem OddSmith exists for: chaining several

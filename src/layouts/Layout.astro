@@ -1,46 +1,64 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { cv } from '../data/cv';
 
 interface Props {
 	title?: string;
 	description?: string;
 	type?: 'website' | 'article';
+	image?: string;
+	pubDate?: Date;
+	updatedDate?: Date;
 }
 
 const {
-	title = "Luis | Developer",
-	description = "Portfolio de Luis - Desarrollador de software",
+	title = 'Luis Montoto — Full-Stack Developer',
+	description = 'Portfolio of Luis Montoto, full-stack developer in Sevilla, Spain. Projects built with React, Node.js and TypeScript using TDD, plus a dev blog and CV.',
 	type = 'website',
+	image = '/og-image.png',
+	pubDate,
+	updatedDate,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://luisdev.dev');
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image, Astro.site);
 
-const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': type === 'article' ? 'BlogPosting' : 'WebSite',
-	headline: title,
-	description: description,
-	url: canonicalURL.toString(),
-	author: {
-		'@type': 'Person',
-		name: 'Luis',
-		url: 'https://luismontoto.dev',
-	},
-	...(type === 'website' && {
-		potentialAction: {
-			'@type': 'SearchAction',
-			target: {
-				'@type': 'EntryPoint',
-				urlTemplate: 'https://luismontoto.dev/blog?tag={search_term_string}',
-			},
-			'query-input': 'required name=search_term_string',
-		},
-	}),
+const person = {
+	'@type': 'Person',
+	name: cv.name,
+	url: 'https://luismontoto.dev',
+	jobTitle: 'Full-Stack Developer',
 };
+
+const jsonLd =
+	type === 'article'
+		? {
+				'@context': 'https://schema.org',
+				'@type': 'BlogPosting',
+				headline: title.replace(/ \| Luis Montoto$/, ''),
+				description: description,
+				url: canonicalURL.toString(),
+				mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL.toString() },
+				image: imageURL.toString(),
+				author: person,
+				publisher: person,
+				inLanguage: 'en',
+				...(pubDate && { datePublished: pubDate.toISOString() }),
+				...(updatedDate && { dateModified: updatedDate.toISOString() }),
+			}
+		: {
+				'@context': 'https://schema.org',
+				'@type': 'WebSite',
+				name: 'Luis Montoto',
+				url: 'https://luismontoto.dev',
+				description: description,
+				author: person,
+				inLanguage: 'en',
+			};
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,26 +69,31 @@ const jsonLd = {
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta name="author" content="Luis" />
+		<meta name="author" content={cv.name} />
 		<meta name="theme-color" content="#0a0a0a" />
 
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content={type} />
 		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:site_name" content="Luis | Developer" />
+		<meta property="og:site_name" content="Luis Montoto" />
+		<meta property="og:image" content={imageURL} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={title} />
 
-		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageURL} />
+
+		<link rel="alternate" type="application/rss+xml" title="Luis Montoto — Blog" href="/rss.xml" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-		<script is:inline type="application/ld+json">
-			{JSON.stringify(jsonLd)}
-		</script>
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
 		<ClientRouter />
 	</head>
