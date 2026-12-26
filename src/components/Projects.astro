@@ -41,6 +41,16 @@ import { projects } from '../data/projects';
 									</svg>
 								</a>
 							)}
+							{project.workflow && (
+								<a
+									href={project.workflow}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="text-sm text-gray-400 hover:text-white transition-colors"
+								>
+									Workflow &rarr;
+								</a>
+							)}
 							{project.link && (
 								<a
 									href={project.link}

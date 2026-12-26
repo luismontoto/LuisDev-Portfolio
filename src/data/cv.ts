@@ -133,8 +133,13 @@ export const cv: CVData = {
 			items: ['Git', 'GitHub', 'Docker', 'Linux', 'CI/CD'],
 		},
 		{
-			category: 'AI-Assisted Development',
-			items: ['Copilot', 'Claude'],
+			category: 'AI & Agent Workflows',
+			items: [
+				'OpenCode (custom agents)',
+				'Role separation & least privilege',
+				'TDD verification of generated code',
+				'Spec & context writing (AGENTS.md)',
+			],
 		},
 	],
 	languages: [

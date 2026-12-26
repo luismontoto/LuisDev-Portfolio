@@ -7,6 +7,7 @@ export interface Project {
 	status: 'Live' | 'In Progress' | 'Planned';
 	link?: string;
 	repo?: string;
+	workflow?: string;
 	year: number;
 }
 
@@ -36,6 +37,7 @@ export const projects: Project[] = [
 		status: 'Live',
 		link: 'https://oddsmith-seven.vercel.app/',
 		repo: 'https://github.com/luismontoto/OddSmith',
+		workflow: 'https://github.com/luismontoto/OddSmith#development-workflow',
 		year: 2026,
 	},
 	{
