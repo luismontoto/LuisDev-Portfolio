@@ -25,6 +25,9 @@ export interface CVData {
 	location: string;
 	email: string;
 	phone: string;
+	website: string;
+	github: string;
+	linkedin: string;
 	experience: Experience[];
 	education: Education[];
 	skills: Skill[];
@@ -33,23 +36,24 @@ export interface CVData {
 
 export const cv: CVData = {
 	name: 'Luis Alfonso Montoto García',
-	title: 'Junior Full-Stack Developer',
+	title: 'Full-Stack Developer',
 	summary:
-		'Motivated developer transitioning into full-stack web development after a career in 3D animation, bringing strong problem-solving skills, experience working in international, multidisciplinary teams, and a commitment to writing clean, reliable code. Hands-on experience with Java, C++, C#, TypeScript, React, Node.js, Express, MySQL and MongoDB, currently building production projects including a client website and a data-analysis web application.',
+		'Full-stack developer (React, Node.js, TypeScript) with a client website in production and a real-time app delivered during a TDD-focused internship. Previously a 3D animator on international film and TV productions (Disney, Bwater), where I built pipeline tools for Blender. I work with coding agents under a test-gated, human-reviewed workflow.',
 	location: 'Sevilla, Spain',
 	email: 'luisirk.montoto@gmail.com',
 	phone: '(34) 660 74 23 87',
+	website: 'https://luismontoto.dev',
+	github: 'https://github.com/luismontoto',
+	linkedin: 'https://linkedin.com/in/luis-montoto',
 	experience: [
 		{
 			company: 'Lean Mind (Remote, Canarias)',
 			role: 'Software Development Intern',
 			period: 'March 2026 – July 2026',
 			highlights: [
-				'Contributed to a live software project using JavaScript, TypeScript, Java, and MySQL, applying Test-Driven Development (TDD) and writing unit tests before implementation.',
-				'Used test doubles — stubs, spies, and mocks — to isolate components and test business logic without external dependencies.',
-				'Practiced TDD through coding katas — including Shopping Cart, Password Validator, and Mars Rover — in JavaScript, TypeScript, and Java, to reinforce test-first development habits.',
-				'Collaborated remotely with a development team, following code review and pair-programming practices.',
-				'Built a real-time Pomodoro Timer (Node.js, Express, Socket.io) as an internship deliverable.',
+				'Contributed to a live product (JavaScript, TypeScript, Java, MySQL) with strict TDD: unit tests before implementation, test doubles (stubs, spies, mocks) to isolate business logic.',
+				'Built a real-time Pomodoro app (Node.js, Express, Socket.io): server-side timer state synced over WebSockets, browser notifications and Web Audio alerts.',
+				'Remote team practices: code review, pair programming and TDD katas (Shopping Cart, Password Validator, Mars Rover).',
 			],
 			technologies: ['JavaScript', 'TypeScript', 'Java', 'MySQL', 'Node.js', 'Express', 'Socket.io'],
 		},
@@ -58,17 +62,17 @@ export const cv: CVData = {
 			role: '3D Animator — "Kayara" & "Klinkus"',
 			period: '2021 – 2024',
 			highlights: [
-				'Worked as a 3D animator in a multicultural team on the feature film "Kayara" and the Italian series "Klinkus."',
-				'Developed custom tools and scripts for Blender to streamline animation and studio workflows.',
+				'3D animation in a multicultural team for the feature film "Kayara" and the Italian series "Klinkus".',
+				'Developed custom Blender tools and scripts to streamline animation and studio workflows.',
 			],
-			technologies: ['Blender'],
+			technologies: ['Blender', 'Python'],
 		},
 		{
 			company: 'Atlantis Animation, Canarias',
 			role: '3D Animator — "Miraculous Ladybug" (Disney)',
 			period: '2020 – 2021',
 			highlights: [
-				'Animated for the Disney Channel series "Miraculous Ladybug" within an international, multidisciplinary team.',
+				'Animated for the Disney Channel series "Miraculous Ladybug" in an international, multidisciplinary team.',
 			],
 			technologies: [],
 		},
@@ -77,17 +81,7 @@ export const cv: CVData = {
 			role: '3D Animator & Client Coordinator',
 			period: '2020 – 2021',
 			highlights: [
-				'Produced animation projects for healthcare, hospital, and pharmaceutical clients.',
-				'Acted as client-facing coordinator for the animation department, managing feedback and delivery timelines.',
-			],
-			technologies: [],
-		},
-		{
-			company: 'Bol.com, Tilburg (Netherlands)',
-			role: 'Warehouse Operative',
-			period: '2019 – 2020',
-			highlights: [
-				'Worked as a store/warehouse operative in a large retail logistics center.',
+				'Client-facing coordinator for healthcare and pharma animation projects: feedback, timelines and delivery.',
 			],
 			technologies: [],
 		},
@@ -95,7 +89,7 @@ export const cv: CVData = {
 	education: [
 		{
 			institution: 'Ilerna, Sevilla',
-			degree: 'Higher Vocational Training (FP Grado Superior) in Web Development',
+			degree: 'FP Grado Superior — Web Development',
 			period: '2024 – 2026',
 		},
 		{
@@ -105,39 +99,48 @@ export const cv: CVData = {
 		},
 		{
 			institution: 'EUSA, Sevilla',
-			degree: 'Higher Vocational Training (FP Grado Superior) in 2D/3D Animation & Interactive Environments',
+			degree: 'FP Grado Superior — 2D/3D Animation & Interactive Environments',
 			period: '2018 – 2020',
 		},
 		{
-			institution: 'Universidad de Sevilla, Sevilla',
-			degree: 'Degree in Industrial Design Engineering',
+			institution: 'Universidad de Sevilla',
+			degree: 'Industrial Design Engineering (incomplete)',
 			period: '2012 – 2018',
-			description: 'Not finished',
 		},
 	],
 	skills: [
 		{
-			category: 'Languages',
-			items: ['Java', 'C++', 'C#', 'TypeScript', 'JavaScript', 'Python', 'SQL'],
+			category: 'Core',
+			items: [
+				'TypeScript',
+				'JavaScript',
+				'React',
+				'Astro',
+				'Node.js',
+				'Express',
+				'SQL (MySQL, PostgreSQL)',
+				'HTML',
+				'CSS',
+				'Tailwind CSS',
+			],
 		},
 		{
-			category: 'Frontend',
-			items: ['React', 'Astro', 'Vue', 'Svelte', 'HTML', 'CSS', 'Tailwind CSS'],
+			category: 'Working knowledge',
+			items: ['Java', 'C++', 'C#', 'Python', 'Vue', 'Svelte', 'MongoDB'],
 		},
 		{
-			category: 'Backend & Databases',
-			items: ['Node.js', 'Express', 'MongoDB', 'MySQL', 'PostgreSQL', 'REST APIs'],
+			category: 'Testing',
+			items: ['TDD', 'Vitest', 'Testing Library', 'Test doubles (stubs, spies, mocks)'],
 		},
 		{
-			category: 'Tools',
-			items: ['Git', 'GitHub', 'Docker', 'Linux', 'CI/CD'],
+			category: 'Tools & Deployment',
+			items: ['Git', 'Docker', 'Linux', 'CI/CD', 'Vercel', 'Supabase'],
 		},
 		{
 			category: 'AI & Agent Workflows',
 			items: [
-				'OpenCode (custom agents)',
-				'Role separation & least privilege',
-				'TDD verification of generated code',
+				'Custom OpenCode agents (role separation, least privilege)',
+				'Test-gated verification of generated code',
 				'Spec & context writing (AGENTS.md)',
 			],
 		},

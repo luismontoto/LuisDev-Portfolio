@@ -8,6 +8,7 @@ export interface Project {
 	link?: string;
 	repo?: string;
 	workflow?: string;
+	cvLine?: string;
 	year: number;
 }
 
@@ -20,6 +21,8 @@ export const projects: Project[] = [
 		tags: ['React', 'Vite', 'TypeScript', 'Supabase'],
 		status: 'Live',
 		repo: 'https://github.com/luismontoto/almuerzos-app',
+		cvLine:
+			'Full-stack app for rating lunches among friends: authentication and data on Supabase, React + TypeScript frontend.',
 		year: 2026,
 	},
 	{
@@ -38,6 +41,8 @@ export const projects: Project[] = [
 		link: 'https://oddsmith-seven.vercel.app/',
 		repo: 'https://github.com/luismontoto/OddSmith',
 		workflow: 'https://github.com/luismontoto/OddSmith#development-workflow',
+		cvLine:
+			'Expected-value calculator for chained dice rolls. Framework-free TypeScript domain developed with TDD; built with a three-agent workflow (least privilege, test-gated verification).',
 		year: 2026,
 	},
 	{
@@ -49,6 +54,8 @@ export const projects: Project[] = [
 		status: 'Live',
 		link: 'https://web-ester-tau.vercel.app/',
 		repo: 'https://github.com/luismontoto/WebEster',
+		cvLine:
+			'Client website in production: service presentation, WhatsApp contact form and Doctoralia booking, with an accessibility-focused design.',
 		year: 2026,
 	},
 	{
@@ -65,6 +72,8 @@ export const projects: Project[] = [
 			'Adaptive meta-game tracking across balance patches',
 		],
 		status: 'In Progress',
+		cvLine:
+			'Ingestion of tournament data from Best Coast Pairing and statistical analysis of the competitive meta: win rates by mission, list composition.',
 		year: 2026,
 	},
 	{
