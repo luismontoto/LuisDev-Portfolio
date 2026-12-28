@@ -9,6 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "cv:pdf": "node scripts/generate-cv-pdf.mjs",
+    "sync:ledger": "node scripts/sync-ledger.mjs",
+    "predev": "npm run sync:ledger",
+    "prebuild": "npm run sync:ledger",
     "preview": "astro preview",
     "astro": "astro"
   },

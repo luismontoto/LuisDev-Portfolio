@@ -1,0 +1,133 @@
+---
+import { goals, achievements, skills, log, evidenceById, goalProgress, type Evidence } from '../data/ledger';
+
+interface Props {
+	showLog?: boolean;
+}
+const { showLog = false } = Astro.props;
+
+const verificationStyle: Record<string, string> = {
+	'third-party': 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10',
+	'self-verified': 'text-[var(--color-accent-light)] border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10',
+	declared: 'text-gray-500 border-[var(--color-border)] bg-[var(--color-surface)]',
+};
+---
+
+<div class="space-y-12">
+	<div>
+		<h2 class="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+			<span class="w-8 h-[2px] bg-[var(--color-accent)]"></span>
+			Goals
+		</h2>
+		<div class="space-y-5 pl-10">
+			{goals.map((g) => {
+				const p = goalProgress(g.id);
+				return (
+					<div class="p-4 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)]">
+						<div class="flex items-start justify-between gap-4">
+							<h3 class="text-lg font-medium text-white">{g.title}</h3>
+							<span class="text-sm font-mono text-[var(--color-accent-light)] shrink-0">{p.pct}%</span>
+						</div>
+						<p class="text-sm text-gray-400 mt-1">{g.target_role}</p>
+						<div class="mt-3 h-2 rounded-full bg-[var(--color-surface-light)] overflow-hidden">
+							<div class="h-full bg-[var(--color-accent)]" style={`width:${p.pct}%`}></div>
+						</div>
+						<p class="text-xs text-gray-500 mt-2 font-mono">{p.done}/{p.total} steps &middot; deadline {g.deadline}</p>
+					</div>
+				);
+			})}
+		</div>
+	</div>
+
+	<div>
+		<h2 class="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+			<span class="w-8 h-[2px] bg-[var(--color-accent)]"></span>
+			Achievements &amp; evidence
+		</h2>
+		<div class="space-y-8 pl-10">
+			{achievements.map((a) => (
+				<div class="relative">
+					<div class="absolute left-[-28px] top-2 w-3 h-3 rounded-full bg-[var(--color-accent)]/20 border-2 border-[var(--color-accent)]"></div>
+					<h3 class="text-lg font-medium text-white">
+						{a.title}
+						<span class="text-sm text-gray-500 font-normal ml-2">({a.date})</span>
+					</h3>
+					<p class="text-gray-400 text-sm leading-relaxed mt-1">{a.description}</p>
+					{a.impact && <p class="text-sm text-[var(--color-accent-light)] mt-1">Impact: {a.impact}</p>}
+					<div class="flex flex-wrap gap-2 mt-2">
+						{a.skills.map((s) => (
+							<span class="px-2 py-0.5 text-xs font-mono text-gray-500 bg-[var(--color-surface)] border border-[var(--color-border)] rounded">{s}</span>
+						))}
+					</div>
+					<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm mt-2">
+						{a.evidence
+							.map((id) => evidenceById[id])
+							.filter((e): e is Evidence => Boolean(e))
+							.map((e) => (
+								<span class="inline-flex items-center gap-2">
+									{e.url ? (
+										<a href={e.url} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent-light)] hover:underline">{e.label}</a>
+									) : (
+										<span class="text-gray-400">{e.label}</span>
+									)}
+									<span class={`px-1.5 py-0.5 text-[10px] font-mono rounded border ${verificationStyle[e.verification_level] || verificationStyle.declared}`}>{e.verification_level}</span>
+								</span>
+							))}
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+
+	<div>
+		<h2 class="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+			<span class="w-8 h-[2px] bg-[var(--color-accent)]"></span>
+			Skills (current &rarr; target)
+		</h2>
+		<div class="space-y-3 pl-10">
+			{skills.map((s) => (
+				<div class="flex items-center gap-4">
+					<span class="text-sm text-white w-56 shrink-0">{s.name}</span>
+					<div class="flex-1 h-2 rounded-full bg-[var(--color-surface-light)] overflow-hidden relative">
+						<div class="h-full bg-[var(--color-accent)]/30 absolute" style={`width:${s.target * 20}%`}></div>
+						<div class="h-full bg-[var(--color-accent)] absolute" style={`width:${s.level * 20}%`}></div>
+					</div>
+					<span class="text-xs font-mono text-gray-500 w-20 text-right shrink-0">{s.level}/5 &rarr; {s.target}/5</span>
+				</div>
+			))}
+		</div>
+	</div>
+
+	{showLog && (
+		<div>
+			<h2 class="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+				<span class="w-8 h-[2px] bg-[var(--color-accent)]"></span>
+				Weekly log
+			</h2>
+			<div class="pl-10 overflow-x-auto">
+				<table class="w-full text-sm">
+					<thead>
+						<tr class="text-gray-500 text-left">
+							<th class="py-2 pr-4 font-mono font-normal">Week</th>
+							<th class="py-2 pr-4 font-mono font-normal">Hours</th>
+							<th class="py-2 pr-4 font-mono font-normal">Apps</th>
+							<th class="py-2 pr-4 font-mono font-normal">Interviews</th>
+							<th class="py-2 font-mono font-normal">Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						{log.map((l) => (
+							<tr class="border-t border-[var(--color-border)] text-gray-400">
+								<td class="py-2 pr-4">{l.week}</td>
+								<td class="py-2 pr-4">{l.hours}</td>
+								<td class="py-2 pr-4">{l.applications}</td>
+								<td class="py-2 pr-4">{l.interviews}</td>
+								<td class="py-2">{l.notes}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	)}
+</div>

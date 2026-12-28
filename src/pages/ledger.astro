@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Ledger from '../components/Ledger.astro';
+---
+
+<Layout
+	title="Career Ledger | Luis Montoto"
+	description="A portable, evidence-backed record of Luis Montoto's goals, achievements and skills. Open data, exported to JSON Resume and Markdown."
+>
+	<Navbar />
+
+	<section class="pt-32 pb-24 px-6 min-h-screen">
+		<div class="max-w-4xl mx-auto">
+			<header class="mb-12">
+				<h1 class="text-4xl font-bold text-white mb-2">
+					Career Ledger<span class="text-[var(--color-accent)]">.</span>
+				</h1>
+				<div class="w-12 h-1 bg-[var(--color-accent)] rounded mb-6"></div>
+				<p class="text-gray-400 leading-relaxed max-w-2xl">
+					A portable, evidence-backed record of my goals, achievements and skills. The data lives in an
+					open, versioned ledger and exports to <span class="text-gray-300">JSON Resume</span> and
+					<span class="text-gray-300">Markdown</span> — no lock-in. Every claim links to its evidence.
+				</p>
+			</header>
+
+			<Ledger />
+		</div>
+	</section>
+</Layout>
