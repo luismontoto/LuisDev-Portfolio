@@ -83,7 +83,7 @@ export const steps: Step[] = [
 		"goal_id": "g1",
 		"week": 1,
 		"title": "Posicionamiento + lead Lean Mind + publicar artículo agentes",
-		"status": "todo"
+		"status": "doing"
 	},
 	{
 		"id": "s2",
@@ -97,7 +97,7 @@ export const steps: Step[] = [
 		"goal_id": "g2",
 		"week": 1,
 		"title": "Ledger A+B: datos en repo + render Astro + export JSON Resume/MD",
-		"status": "todo"
+		"status": "done"
 	},
 	{
 		"id": "s4",
@@ -111,7 +111,7 @@ export const steps: Step[] = [
 		"goal_id": "g2",
 		"week": 3,
 		"title": "Proyecto 1: extractor documentos a JSON + 50 tests",
-		"status": "todo"
+		"status": "doing"
 	},
 	{
 		"id": "s6",
@@ -296,6 +296,25 @@ export const achievements: Achievement[] = [
 		"impact": "Python aplicado + automatización real",
 		"evidence": [],
 		"status": "done"
+	},
+	{
+		"id": "a8",
+		"title": "invoice-extractor: extracción LLM verificada con TDD (22 tests discriminantes, 3 gates)",
+		"date": "2026-12-29",
+		"kind": "project",
+		"description": "Dominio puro en TS + schema Zod + reglas de negocio (los importes deben cuadrar). Cliente LLM intercambiable: fake en tests, OpenAI-compatible en producción. Fallo estructurado con nivel de confianza. Tests/tipos/lint en verde. Repo público.",
+		"skills": [
+			"TypeScript",
+			"TDD",
+			"LLM APIs",
+			"Evals",
+			"Vitest"
+		],
+		"impact": "Primera evidencia pública de TDD/evals aplicados a LLMs; Proyecto 1 del plan",
+		"evidence": [
+			"e7"
+		],
+		"status": "in-progress"
 	}
 ];
 
@@ -347,6 +366,14 @@ export const evidence: Evidence[] = [
 		"label": "Repo Almuerzos",
 		"verification_level": "self-verified",
 		"date": "2026"
+	},
+	{
+		"id": "e7",
+		"type": "repo",
+		"url": "https://github.com/luismontoto/invoice-extractor",
+		"label": "Repo invoice-extractor (22 tests discriminantes, 3 gates)",
+		"verification_level": "self-verified",
+		"date": "2026-12-29"
 	}
 ];
 
@@ -476,8 +503,10 @@ export const log: LogEntry[] = [
 		"hours": 0,
 		"applications": 0,
 		"interviews": 0,
-		"notes": "Arranque: posicionamiento, Lean Mind, publicar artículo, Python, ledger A+B.",
-		"achievements": []
+		"notes": "Ledger A+B completo y público (repo career-ledger + página /ledger). Mensaje a Lean Mind enviado. invoice-extractor: esqueleto con 22 tests discriminantes y 3 gates en verde, repo público.",
+		"achievements": [
+			"a8"
+		]
 	}
 ];
 
